@@ -59,6 +59,18 @@ Create a `.env` file inside the `server` folder (same level as `requirements.txt
 | `CORS_ORIGINS` | Comma-separated list of allowed origins (e.g. `http://localhost:5173,http://127.0.0.1:5173`) |
 | `GROQ_API_KEY` | API key for accessing Groq's models |
 | `GROQ_MODEL` | Groq model ID to use for chat (e.g. `openai/gpt-oss-20b`) |
+| `SMTP_HOST` | SMTP server used to send contact form messages |
+| `SMTP_PORT` | SMTP port (587 for STARTTLS, or 465 when `SMTP_USE_SSL=true`) |
+| `SMTP_USERNAME` | SMTP account username |
+| `SMTP_PASSWORD` | SMTP account password or provider app password |
+| `SMTP_FROM_EMAIL` | Verified sender address; defaults to `SMTP_USERNAME` |
+| `SMTP_USE_SSL` | Set to `true` when using implicit TLS on port 465 |
+
+The Telegram contact form sends messages through the FastAPI server to
+`tiakristensalmon@gmail.com`. Configure the SMTP variables both in the local
+`server/.env` and in the server deployment environment. For Gmail, use an
+app password rather than an account password. Do not put SMTP credentials in
+the client environment.
 
 ### Client
 ```bash

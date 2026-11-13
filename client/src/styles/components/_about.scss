@@ -1,0 +1,39 @@
+.about {
+  position: relative;
+  padding: clamp(72px, 9vw, 126px) 24px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: center;
+
+  &__inner {
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  &__eyebrow {
+    margin: 0 0 14px;
+    color: var(--color-accent);
+    font: 600 12px/1.5 var(--font-mono);
+    letter-spacing: 0.3em;
+  }
+
+  &__heading {
+    margin: 0;
+    font: 500 clamp(2.4rem, 5vw, 4rem)/1.08 var(--font-display);
+  }
+
+  &__copy {
+    max-width: 640px;
+    margin: 24px auto 0;
+    color: var(--color-text-muted);
+    font-size: clamp(1.05rem, 2vw, 1.2rem);
+    line-height: 1.8;
+  }
+
+  &__location {
+    margin: 20px 0 0;
+    color: var(--color-accent);
+    font: 12px/1.5 var(--font-mono);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+}

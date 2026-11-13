@@ -1,25 +1,48 @@
-@use '../mixins' as *;
-
 .projects {
-  padding-block: var(--space-20);
+  position: relative;
+  padding: clamp(72px, 9vw, 126px) 24px;
+  border-bottom: 1px solid var(--color-border);
 
   &__inner {
-    @include container;
+    width: min(100%, 1120px);
+    margin-inline: auto;
   }
 
   &__label {
-    @include label;
-    margin-bottom: var(--space-8);
+    margin: 0 0 12px;
+    color: var(--color-accent);
+    font: 600 12px/1.5 var(--font-mono);
+    letter-spacing: 0.3em;
+    text-align: center;
+    text-transform: uppercase;
+  }
+
+  &__heading {
+    margin: 0;
+    font: 500 clamp(2.5rem, 5vw, 4.25rem)/1.05 var(--font-display);
+    text-align: center;
+  }
+
+  &__intro {
+    margin: 16px auto 42px;
+    color: var(--color-text-muted);
+    font-size: 16px;
+    text-align: center;
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-6);
-    margin-top: var(--space-8);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 44px 30px;
 
-    @media (max-width: 768px) {
-      grid-template-columns: 1fr;
+    @media (max-width: 850px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 560px) {
+      grid-template-columns: minmax(0, 1fr);
+      max-width: 380px;
+      margin-inline: auto;
     }
   }
 }

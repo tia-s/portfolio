@@ -34,7 +34,7 @@ export function useTerminal(onSearchResults: (projects: Project[] | null) => voi
     const isQuestion = /^(why|what|how|tell|who|when|is|are|do|did|can|could|pourquoi|quoi|comment|raconte|qui|quand|est-ce|est|sont|peux|quel|quelle)/i.test(trimmed)
     const isLong = trimmed.split(' ').length > 3
     const hasQuestionMark = trimmed.endsWith('?')
-    const isGreeting = /^(hi|hello|hey|sup|yo|howdy|hiya|what(?:\x27|’)s up|wassup|bonjour|salut|coucou|bonsoir)[\s!?]*$/i.test(trimmed)
+    const isGreeting = /^(hi|hello|hey|sup|yo|howdy|hiya|what(?:\x27|')s up|wassup|bonjour|salut|coucou|bonsoir)[\s!?]*$/i.test(trimmed)
 
     return isGreeting || isQuestion || isLong || hasQuestionMark ? 'chat' : 'search'
   }

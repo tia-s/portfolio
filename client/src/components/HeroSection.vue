@@ -1,10 +1,16 @@
 <template>
   <section class="hero">
+    <div class="hero__masthead" aria-hidden="true">
+      <span>VOL. I</span>
+      <span>SOFTWARE · SYSTEMS · MUSIC</span>
+      <span>TORONTO, ON</span>
+    </div>
     <div class="hero__inner">
-      <p class="hero__prompt">$ whoami</p>
+      <p class="hero__prompt">{{ t('softwareEngineer') }}</p>
       <h1 class="hero__heading">
         <span class="hero__accent">{{ me?.name ?? 'Tianna-Lee Salmon' }}</span>
       </h1>
+      <div class="hero__ornament" aria-hidden="true"><span>✦</span></div>
 
       <div v-if="loading && !me">{{ t('loading') }}</div>
       <div v-else-if="error" class="api-error" role="alert">
@@ -15,6 +21,7 @@
       </div>
       <template v-if="me">
         <p class="hero__tagline">{{ me.tagline }}</p>
+        <p class="hero__location">{{ t('aboutLocation') }}</p>
         <div class="hero__links">
           <a class="hero__link" :href="me.github" target="_blank" rel="noopener noreferrer" :aria-label="t('githubProfile')">
             <Github :size="16" class="project-card__icon" />
@@ -33,7 +40,7 @@
 
 <script setup lang="ts">
 import { useMe } from '../composables/usePortfolioApi'
-import { Github, Linkedin, Mail} from 'lucide-vue-next'
+import { Github, Linkedin, Mail } from 'lucide-vue-next'
 import { useLanguage } from '../composables/useLanguage'
 
 const { me, loading, error, retry } = useMe()

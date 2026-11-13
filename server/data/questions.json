@@ -1,30 +1,162 @@
 [
   {
-    "q": "Tell me about yourself",
-    "a": "I'm a developer who likes solving real problems, not just building things for the sake of it. My projects tend to lean into backend development involving algorithms, systems design, or ML — basically anything where there's an interesting technical angle to explore. I also enjoy frontend development but usually draw design inspiration from elsewhere. I care a lot about keeping the code I write clean, maintainable, and not overly bloated."
+    "q": "Tell me about yourself and your engineering background",
+    "a": ""
   },
   {
-    "q": "What's your tech stack?",
-    "a": "I mostly work in Python, Java, and TypeScript, and choose frameworks or libraries based on what makes the most sense for the problem. On the frontend though, I usually go with Vue because it's lightweight but still modular enough to scale cleanly."
+    "q": "What tech stack and frameworks do you work with most?",
+    "a": ""
   },
   {
-    "q": "Why FastAPI for your portfolio instead of something like Express?",
-    "a": "I like how easy FastAPI is to set up, and the automatic docs at the /docs endpoint are really useful for quickly testing things. A big selling point for me is that it's async-first, so I don't have to think too much about wiring that up. I'd probably use Express if I wanted everything in a JavaScript stack or needed more flexibility on the Node side."
+    "q": "How can I contact you or get in touch regarding a project?",
+    "a": ""
   },
   {
-    "q": "Tell me about Campus Connect",
-    "a": "This was my undergraduate capstone project. The core problem was matching tutors to students optimally. I modeled it as an assignment problem using weighted preference matrices and interval scheduling to handle availability. This is probably the project where I had to think hardest about the underlying math, and I really enjoyed doing the research behind the algorithm."
+    "q": "Why did you build your portfolio backend with FastAPI instead of Express or Spring Boot?",
+    "a": ""
   },
   {
-    "q": "Why did you build the Avocado API?",
-    "a": "I was curious about how REST, GraphQL, and SOAP actually compare under identical conditions. I built them with the same backend, data, and business logic and benchmarked them. It was interesting to see the tradeoffs play out in practice, REST was the most efficient overall while GraphQL handled flexible queries really well but with more overhead, and SOAP was much heavier but more suited to structured or compliance-driven use cases."
+    "q": "How is this portfolio terminal built and structured?",
+    "a": ""
   },
   {
-    "q": "What's the Caribbean Voices project?",
-    "a": "This was a project I did for a Zindi hackathon where I worked on improving speech recognition for Caribbean-accented audio. I fine-tuned Whisper using LoRA, so instead of retraining the whole model I could do it more efficiently with limited compute. That constraint was actually the most interesting part, figuring out how to get good results without a lot of resources."
+    "q": "What is Campus Connect?",
+    "a": ""
   },
   {
-    "q": "What kind of work are you looking for?",
-    "a": "I enjoy working on meaningful projects, especially ones that are backend-heavy since that's where most of my experience is. That said, I'm comfortable across the stack and enjoy building out full systems when needed. I've also really liked working in consulting as it allows me to still do what I love technically while collaborating across teams. Ideally, I'm looking for roles where I can spend most of my time solving interesting technical problems."
+    "q": "How does the tutor matching algorithm work under the hood in Campus Connect?",
+    "a": ""
+  },
+  {
+    "q": "How did you construct the compatibility cost matrix and weighted preference vectors for Campus Connect?",
+    "a": ""
+  },
+  {
+    "q": "How does interval-overlap detection handle schedule availability and conflicts in Campus Connect?",
+    "a": ""
+  },
+  {
+    "q": "Why did you choose Node.js, Express, and Sequelize for Campus Connect instead of Python?",
+    "a": ""
+  },
+  {
+    "q": "What were the biggest architectural edge cases you ran into with Campus Connect?",
+    "a": ""
+  },
+  {
+    "q": "If Campus Connect had to scale to 100,000 active students, what component would break first?",
+    "a": ""
+  },
+  {
+    "q": "What is the Caribbean Voices ASR project and what problem does it solve?",
+    "a": ""
+  },
+  {
+    "q": "Why did you use Parameter-Efficient Fine-Tuning (PEFT/LoRA) for Whisper Large-v3?",
+    "a": ""
+  },
+  {
+    "q": "How did compute constraints shape your training choices in Caribbean Voices?",
+    "a": ""
+  },
+  {
+    "q": "What audio preprocessing and dataset cleanup steps did you run with Librosa?",
+    "a": ""
+  },
+  {
+    "q": "Why use beam search decoding over greedy search for Caribbean speech transcription?",
+    "a": ""
+  },
+  {
+    "q": "What text normalization techniques did you apply to Caribbean accents?",
+    "a": ""
+  },
+  {
+    "q": "What was the core goal of the Avocado API project?",
+    "a": ""
+  },
+  {
+    "q": "How did you ensure business logic was 100% identical across REST, GraphQL, and SOAP in Spring Boot?",
+    "a": ""
+  },
+  {
+    "q": "What were the exact performance takeaways from your JMeter load testing?",
+    "a": ""
+  },
+  {
+    "q": "Why implement SOAP using Apache CXF in a modern backend project?",
+    "a": ""
+  },
+  {
+    "q": "How did GraphQL query overhead compare to REST and SOAP under stress?",
+    "a": ""
+  },
+  {
+    "q": "How did Spring Data JPA and PostgreSQL handle the persistence layer for Avocado API?",
+    "a": ""
+  },
+  {
+    "q": "What is Polyphonic Scorer and what problem does it solve?",
+    "a": ""
+  },
+  {
+    "q": "Why do raw outputs from basic-pitch need a cleaning and quantization engine?",
+    "a": ""
+  },
+  {
+    "q": "How does a Phase-Locked Loop (PLL) track elastic rubato and human micro-timing?",
+    "a": ""
+  },
+  {
+    "q": "How does Kernel Density Estimation (KDE) help with note cleaning and quantization?",
+    "a": ""
+  },
+  {
+    "q": "How did you implement automated key signature detection using the Krumhansl-Schmuckler algorithm?",
+    "a": ""
+  },
+  {
+    "q": "How does Polyphonic Scorer handle dynamic voice separation and hand contour tracking?",
+    "a": ""
+  },
+  {
+    "q": "Why output to MusicXML instead of standard MIDI or raw notation formats?",
+    "a": ""
+  },
+  {
+    "q": "When should an engineer choose REST vs GraphQL vs SOAP for a production application?",
+    "a": ""
+  },
+  {
+    "q": "How do you choose between Python, Java, and TypeScript for a new service?",
+    "a": ""
+  },
+  {
+    "q": "What are your core rules for keeping backend code clean, maintainable, and modular?",
+    "a": ""
+  },
+  {
+    "q": "How do you approach debugging complex algorithmic or mathematical bugs?",
+    "a": ""
+  },
+  {
+    "q": "How do you evaluate whether to write an algorithm from scratch or use an existing library?",
+    "a": ""
+  },
+  {
+    "q": "Tell me about a time an initial technical approach failed and how you pivoted.",
+    "a": ""
+  },
+  {
+    "q": "If you could rebuild any of your 4 projects today, what technical decision would you change?",
+    "a": ""
+  },
+  {
+    "q": "What engineering concepts or technologies are you currently exploring?",
+    "a": ""
+  },
+  {
+    "q": "Are there any hidden easter eggs or fun features built into this portfolio command line?",
+    "a": ""
   }
 ]

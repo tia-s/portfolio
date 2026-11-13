@@ -2,17 +2,22 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from email.message import EmailMessage
 import json
 import logging
 import os 
+import re
+import smtplib
+import ssl
 from typing import Literal
 
 from pathlib import Path
 
 import httpx
-from pydantic import BaseModel 
+from pydantic import BaseModel, Field, field_validator
 
 from rapidfuzz import process, fuzz
+from starlette.concurrency import run_in_threadpool
 
 from dotenv import load_dotenv
 load_dotenv()
@@ -36,6 +41,85 @@ DATA_DIR = Path(__file__).parent / "data"
 class ChatRequest(BaseModel):
     message: str
     language: Literal["en", "fr"] = "en"
+
+class ContactRequest(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    email: str = Field(min_length=3, max_length=254)
+    message: str = Field(min_length=1, max_length=5000)
+
+    @field_validator("name", "message")
+    @classmethod
+    def require_nonempty_text(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("This field cannot be blank")
+        return value
+
+    @field_validator("email")
+    @classmethod
+    def validate_email_address(cls, value: str) -> str:
+        value = value.strip()
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
+            raise ValueError("Enter a valid email address")
+        return value
+
+
+def _send_contact_email(request: ContactRequest) -> None:
+    host = os.getenv("SMTP_HOST", "").strip()
+    username = os.getenv("SMTP_USERNAME", "").strip()
+    password = os.getenv("SMTP_PASSWORD", "")
+    sender = os.getenv("SMTP_FROM_EMAIL", username).strip()
+    missing = [
+        key for key, value in (
+            ("SMTP_HOST", host),
+            ("SMTP_USERNAME", username),
+            ("SMTP_PASSWORD", password),
+            ("SMTP_FROM_EMAIL", sender),
+        ) if not value
+    ]
+    if missing:
+        logger.error("Contact email is unavailable; missing configuration: %s", ", ".join(missing))
+        raise HTTPException(status_code=503, detail="contact_unavailable")
+
+    try:
+        port = int(os.getenv("SMTP_PORT", "587"))
+    except ValueError:
+        logger.error("Contact email is unavailable; SMTP_PORT must be an integer")
+        raise HTTPException(status_code=503, detail="contact_unavailable") from None
+
+    use_ssl = os.getenv("SMTP_USE_SSL", "").strip().lower() in {"1", "true", "yes"}
+    email = EmailMessage()
+    email["From"] = sender
+    email["To"] = "tiakristensalmon@gmail.com"
+    email["Reply-To"] = request.email
+    email["Subject"] = "New portfolio contact message"
+    email.set_content(
+        f"Name: {request.name}\n"
+        f"Email: {request.email}\n\n"
+        f"{request.message}"
+    )
+
+    try:
+        if use_ssl:
+            with smtplib.SMTP_SSL(host, port, timeout=15, context=ssl.create_default_context()) as server:
+                server.login(username, password)
+                server.send_message(email)
+        else:
+            with smtplib.SMTP(host, port, timeout=15) as server:
+                server.ehlo()
+                server.starttls(context=ssl.create_default_context())
+                server.ehlo()
+                server.login(username, password)
+                server.send_message(email)
+    except (OSError, smtplib.SMTPException, ssl.SSLError):
+        logger.exception("Contact email delivery failed")
+        raise HTTPException(status_code=502, detail="contact_delivery_failed") from None
+
+
+@app.post("/contact")
+async def send_contact_message(request: ContactRequest):
+    await run_in_threadpool(_send_contact_email, request)
+    return {"ok": True}
 
 def _load_persona(language: Literal["en", "fr"] = "en") -> list:
     filename = "questions.fr.json" if language == "fr" else "questions.json"

@@ -63,5 +63,19 @@
     "Séparation dynamique des voix avec suivi des contours de la main et assignation de la direction des hampes",
     "Détection automatisée de la tonalité à l'aide de l'algorithme de Krumhansl-Schmuckler"
   ]
+},
+{
+  "id": 5,
+  "title": "Leet Notes",
+  "description": "Un carnet technique consacré aux algorithmes, à la conception de systèmes et à la programmation bas niveau",
+  "tech": ["Conception de systèmes", "Algorithmes", "C", "Go", "Rust"],
+  "url": "https://leet-notes.netlify.app/",
+  "long_description": "Un recueil d'exercices d'algorithmes résolus, de notes de conception de systèmes qui partent des exigences pour aboutir à des RFC, et d'explorations bas niveau en C, Go et Rust.",
+  "motivation": "Créé pour rendre le raisonnement technique plus clair et réunir des explications utiles dans un carnet en évolution.",
+  "features": [
+    "Raisonnement détaillé sur les algorithmes et analyse de complexité",
+    "Exercices de conception de systèmes des exigences aux RFC",
+    "Notes de programmation bas niveau en C, Go et Rust"
+  ]
 }
 ]

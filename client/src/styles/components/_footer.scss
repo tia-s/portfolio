@@ -1,12 +1,106 @@
 .footer {
-  padding-block: var(--space-12) var(--space-8);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-2);
+  padding: clamp(72px, 9vw, 118px) 24px 24px;
+  background: var(--color-text);
+  color: var(--color-surface);
 
-  &__text {
-    font-size: var(--text-xs);
-    color: var(--color-text-muted);
+  &--compact {
+    padding-block: 24px;
+  }
+
+  &__contact {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px 24px 72px;
+    text-align: center;
+  }
+
+  &__eyebrow {
+    margin: 0 0 12px;
+    color: var(--color-accent);
+    font: 600 12px/1.5 var(--font-mono);
+    letter-spacing: 0.18em;
+  }
+
+  &__heading {
+    margin: 0;
+    color: var(--color-surface);
+    font: 500 clamp(2.5rem, 5vw, 4.25rem)/1.08 var(--font-display);
+  }
+
+  &__intro {
+    margin: 16px 0 26px;
+    color: color-mix(in srgb, var(--color-surface) 75%, transparent);
+    font-size: 16px;
+  }
+
+  &__email {
+    display: inline-block;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-accent);
+    color: var(--color-surface);
+    font: 14px/1.5 var(--font-mono);
+    letter-spacing: 0.04em;
+    overflow-wrap: anywhere;
+
+    span {
+      padding-left: 8px;
+      color: var(--color-accent);
+    }
+
+    &:hover {
+      color: var(--color-accent);
+      text-decoration: none;
+    }
+  }
+
+  &__links {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-top: 21px;
+
+    a {
+      color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+      font: 12px/1.5 var(--font-mono);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+
+      &:hover {
+        color: var(--color-accent);
+        text-decoration: none;
+      }
+    }
+  }
+
+  &__colophon {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding-top: 18px;
+    border-top: 1px solid color-mix(in srgb, var(--color-surface) 25%, transparent);
+    color: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    font: 12px/1.6 var(--font-mono);
+    letter-spacing: 0.04em;
+
+    p {
+      margin: 0;
+    }
+
+    a {
+      color: var(--color-surface);
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .footer {
+    &__colophon {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
   }
 }

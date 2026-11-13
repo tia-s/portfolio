@@ -1,73 +1,98 @@
 .terminal {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  font-family: var(--font-mono);
-  font-size: var(--text-sm);
   overflow: hidden;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
   margin-bottom: var(--space-8);
+  border: 8px solid var(--color-surface);
+  outline: 1px solid var(--color-border);
+  background: var(--color-text);
+  box-shadow: 0 14px 36px var(--color-paper-shadow), inset 0 0 0 1px var(--color-border);
+  color: var(--color-surface);
+  font: 12px/1.6 var(--font-mono);
 
   &__bar {
     display: flex;
     align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
+    gap: 8px;
+    padding: 11px 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-surface) 24%, transparent);
+    background: var(--color-surface);
   }
 
   &__dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
+    width: 7px;
+    height: 7px;
     flex-shrink: 0;
-    &--red    { background: #ff5f57; }
-    &--yellow { background: #febc2e; }
-    &--green  { background: #28c840; }
+    border: 1px solid var(--color-text-muted);
+    border-radius: 50%;
+    background: var(--color-accent);
+
+    &--red,
+    &--yellow,
+    &--green {
+      background: var(--color-accent);
+    }
   }
 
   &__bar-title {
     flex: 1;
-    text-align: center;
+    margin-left: -30px;
     color: var(--color-text-muted);
-    font-size: var(--text-xs);
-    margin-left: -48px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-align: center;
+    text-transform: uppercase;
   }
 
   &__close {
-    background: none;
-    border: none;
+    padding: 0;
+    border: 0;
+    background: transparent;
     color: var(--color-text-muted);
     cursor: pointer;
-    font-size: var(--text-sm);
-    padding: 0;
+    font-size: 12px;
     line-height: 1;
-    &:hover { color: var(--color-text); }
+
+    &:hover {
+      color: var(--color-text);
+    }
   }
 
   &__output {
-    padding: var(--space-4);
-    min-height: 80px;
-    max-height: 200px;
-    overflow-y: auto;
     display: flex;
+    min-height: 140px;
+    max-height: 250px;
     flex-direction: column;
-    gap: var(--space-2);
+    gap: 8px;
+    overflow-y: auto;
+    padding: 20px;
+    background:
+      repeating-linear-gradient(0deg, transparent 0 3px, rgba(255, 255, 255, 0.025) 4px),
+      #211d18;
   }
 
   &__line {
-    line-height: 1.6;
-    &--input    { color: var(--color-text); }
-    &--response { color: var(--color-accent); }
-    &--error    { color: var(--color-text-muted); }
-    &--warning  { color: #878073; }
+    line-height: 1.65;
+
+    &--input {
+      color: var(--color-surface);
+    }
+
+    &--response {
+      color: #d7bc86;
+    }
+
+    &--error {
+      color: #e2a38e;
+    }
+
+    &--warning {
+      color: #c4a878;
+    }
   }
 
   &__loading {
     display: flex;
     align-items: center;
-    opacity: 0.7;
+    opacity: 0.75;
   }
 
   &__loading-text {
@@ -83,37 +108,46 @@
   }
 
   &__prompt {
-    color: var(--color-accent);
     margin-right: var(--space-2);
+    color: var(--color-accent);
   }
 
   &__input-row {
     display: flex;
     align-items: center;
     gap: var(--space-2);
-    padding: var(--space-3) var(--space-4);
-    border-top: 1px solid var(--color-border);
+    padding: 12px 20px;
+    border-top: 1px solid rgba(245, 236, 217, 0.14);
+    background: #211d18;
   }
 
   &__input {
     flex: 1;
-    background: none;
-    border: none;
+    border: 0;
     outline: none;
-    color: var(--color-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-sm);
+    background: transparent;
+    color: var(--color-surface);
     caret-color: var(--color-accent);
+    font: inherit;
 
     &::placeholder {
       color: var(--color-text-muted);
+      opacity: 0.8;
+    }
+
+    &:disabled {
       opacity: 0.5;
     }
-    &:disabled { opacity: 0.5; }
   }
 }
 
 @keyframes blink {
   0%, 100% { opacity: 1; }
-  50%       { opacity: 0; }
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .terminal__cursor {
+    animation: none;
+  }
 }

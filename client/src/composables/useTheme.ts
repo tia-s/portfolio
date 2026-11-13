@@ -4,8 +4,7 @@ const isDark = ref(true)
 
 export function useTheme() {
   function init() {
-    const saved = localStorage.getItem('theme')
-    isDark.value = saved === null || saved === 'dark'
+    isDark.value = true
     applyTheme()
   }
 

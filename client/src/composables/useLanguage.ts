@@ -10,6 +10,22 @@ const translations = {
   en: {
     switchThemeLight: 'Switch to light mode',
     switchThemeDark: 'Switch to dark mode',
+    softwareEngineer: 'Software engineer',
+    aboutEyebrow: 'A LITTLE ABOUT ME',
+    aboutHeading: 'Thoughtful systems, built to work.',
+    aboutCopy: 'I build software for problems with real constraints: schedules, data, and systems that need to behave reliably. I grew up in Jamaica and now call Toronto home.',
+    aboutLocation: 'Toronto, Ontario · from Jamaica',
+    selectedWork: 'Selected work',
+    projectsHeading: 'A collection of things I have built',
+    projectsIntro: 'A few projects in systems design, speech, APIs, and music.',
+    allFeatures: 'All features',
+    featuredProject: 'A PROJECT BY TIANNA-LEE SALMON',
+    admitOne: '▸ ADMIT ONE',
+    projectPosterAlt: 'Poster artwork for {title}',
+    contactEyebrow: 'GET IN TOUCH',
+    contactHeading: "Let's build something together.",
+    contactIntro: 'For roles, collaborations, or just a hello.',
+    backToTop: 'Back to top',
     recentProjects: 'Recent Projects',
     loading: 'Loading...',
     profileError: 'Tianna\'s profile is playing hide and seek. Her ',
@@ -48,6 +64,22 @@ const translations = {
   fr: {
     switchThemeLight: 'Passer en mode clair',
     switchThemeDark: 'Passer en mode sombre',
+    softwareEngineer: 'Ingénieure logiciel',
+    aboutEyebrow: 'À PROPOS',
+    aboutHeading: 'Des systèmes bien pensés, faits pour durer.',
+    aboutCopy: 'Je conçois des logiciels pour résoudre des problèmes concrets : horaires, données et systèmes qui doivent fonctionner de manière fiable. J\'ai grandi en Jamaïque et je vis aujourd\'hui à Toronto.',
+    aboutLocation: 'Toronto, Ontario · originaire de Jamaïque',
+    selectedWork: 'Projets choisis',
+    projectsHeading: 'Quelques projets réalisés',
+    projectsIntro: 'Des projets en conception de systèmes, reconnaissance vocale, API et musique.',
+    allFeatures: 'Tous les projets',
+    featuredProject: 'UN PROJET DE TIANNA-LEE SALMON',
+    admitOne: '▸ ADMISSION',
+    projectPosterAlt: 'Affiche illustrée pour {title}',
+    contactEyebrow: 'CONTACT',
+    contactHeading: 'Construisons quelque chose ensemble.',
+    contactIntro: 'Pour un poste, une collaboration ou simplement pour dire bonjour.',
+    backToTop: 'Haut de page',
     recentProjects: 'Projets récents',
     loading: 'Chargement...',
     profileError: 'Le profil de Tianna préfère rester anonyme pour l\'instant. Pour en savoir plus, ça se passe sur ',
@@ -105,9 +137,14 @@ export function useLanguage() {
     await new Promise(resolve => window.setTimeout(resolve, 180))
 
     try {
-      await router.push(language.value === 'en' ? '/fr' : '/')
+      const currentPath = router.currentRoute.value.path
+      const currentlyFrench = currentPath === '/fr' || currentPath.startsWith('/fr/')
+      const unlocalizedPath = currentPath.replace(/^\/fr(?=\/|$)/, '') || '/'
+      const destination = !currentlyFrench
+        ? unlocalizedPath === '/' ? '/fr' : `/fr${unlocalizedPath}`
+        : unlocalizedPath
+      await router.push(destination)
     } finally {
-      await new Promise(resolve => window.setTimeout(resolve, 40))
       isSwitching.value = false
     }
   }

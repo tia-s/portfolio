@@ -1,18 +1,11 @@
 <template>
   <section class="projects">
     <div class="projects__inner">
-      <p class="projects__label">{{ t('recentProjects') }}</p>
-
-      <Transition name="terminal-slide">
-        <TerminalWidget
-          v-if="terminalOpen"
-          :lines="lines"
-          :loading="loading"
-          :last-query="lastQuery"
-          @submit="submit"
-          @close="terminalOpen = false"
-        />
-      </Transition>
+      <div class="projects__intertitle">
+        <p class="projects__label">{{ t('selectedWork') }}</p>
+        <h2 class="projects__heading">{{ t('projectsHeading') }}</h2>
+        <p class="projects__intro">{{ t('projectsIntro') }}</p>
+      </div>
 
       <div v-if="projectsLoading && projects.length === 0">{{ t('loading') }}</div>
       <div v-else-if="projectsError" class="api-error" role="alert">
@@ -23,16 +16,17 @@
       </div>
       <TransitionGroup v-else name="project-filter" tag="div" class="projects__grid">
         <ProjectCard
-          v-for="(project, i) in displayedProjects"
+          v-for="(project, i) in orderedProjects.slice(0, 2)"
           :key="project.id"
           :project="project"
           :index="i + 1"
           @open="selectedProject = project"
         />
       </TransitionGroup>
+      <RouterLink class="projects__all" :to="isFrench ? '/fr/features' : '/features'">
+        {{ t('allFeatures') }} <span aria-hidden="true">▸</span>
+      </RouterLink>
     </div>
-
-    <TerminalToggle :open="terminalOpen" @toggle="terminalOpen = !terminalOpen" />
 
     <ProjectModal
       :project="selectedProject"
@@ -43,33 +37,21 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { RouterLink } from 'vue-router'
 import ProjectCard from './ProjectCard.vue'
 import ProjectModal from './ProjectModal.vue'
-import TerminalWidget from './TerminalWidget.vue'
-import TerminalToggle from './TerminalToggle.vue'
-import { useProjects } from '../composables/usePortfolioApi'
-import { useTerminal } from '../composables/useTerminal'
+import { sortProjects, useProjects } from '../composables/usePortfolioApi'
 import type { Project } from '../composables/usePortfolioApi'
 import { useLanguage } from '../composables/useLanguage'
 
 const { projects, loading: projectsLoading, error: projectsError, retry: retryProjects } = useProjects()
-const { language, t } = useLanguage()
+const { language, isFrench, t } = useLanguage()
 const selectedProject = ref<Project | null>(null)
-const terminalOpen = ref(true)
-const filteredProjects = ref<Project[] | null>(null)
-
-const displayedProjects = computed(() =>
-  filteredProjects.value !== null ? filteredProjects.value : projects.value
-)
-
-const { lines, loading, lastQuery, submit } = useTerminal((results) => {
-  filteredProjects.value = results
-})
+const orderedProjects = computed(() => sortProjects(projects.value))
 
 watch(language, () => {
   selectedProject.value = null
-  filteredProjects.value = null
 })
 </script>
 

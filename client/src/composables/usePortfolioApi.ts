@@ -22,6 +22,18 @@ export interface Project {
   url?: string
 }
 
+export function sortProjects(projects: Project[]) {
+  const priority = ['caribbean', 'campus', 'polyphonic', 'avocado', 'leet notes']
+  return [...projects].sort((a, b) => {
+    const indexOf = (title: string) => {
+      const index = priority.findIndex((entry) => title.toLowerCase().includes(entry))
+      return index < 0 ? priority.length : index
+    }
+
+    return indexOf(a.title) - indexOf(b.title)
+  })
+}
+
 export function useMe() {
   const me = ref<Me | null>(null)
   const loading = ref(true)

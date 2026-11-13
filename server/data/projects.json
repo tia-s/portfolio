@@ -56,5 +56,19 @@
     "Dynamic voice separation with hand contour tracking and stem direction assignment",
     "Automated key signature detection using the Krumhansl-Schmuckler algorithm"
   ]
+},
+{
+  "id": 5,
+  "title": "Leet Notes",
+  "description": "A technical notebook of algorithm reasoning, system design, and low-level programming notes",
+  "tech": ["System Design", "Algorithms", "C", "Go", "Rust"],
+  "url": "https://leet-notes.netlify.app/",
+  "long_description": "A collection of worked algorithm problems, system design notes that move from raw requirements to RFCs, and low-level explorations in C, Go, and Rust.",
+  "motivation": "Created as a place to make technical reasoning visible and keep useful explanations in one evolving notebook.",
+  "features": [
+    "Step-by-step algorithm reasoning and complexity analysis",
+    "System design exercises developed from requirements into RFCs",
+    "Low-level programming notes in C, Go, and Rust"
+  ]
 }
 ]
